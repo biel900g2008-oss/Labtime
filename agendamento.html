@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Agendamento de Laboratórios</title>
+    <link rel="stylesheet" href="agendamento.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+
+            <h1>Bem vindo Professor! <br> Agende suas aulas!</h1>
+            
+        </div>
+
+        <button onclick="window.location.href='login.html'" class="sair">Sair</button>
+
+        <!--esse botao só vai funcionar dps da gente fazer o sistema de login-->
+        
+
+    </header>
+
+<div class="box">
+  <h2>Agendamento de Laboratórios</h2>
+
+  <label>Data:</label>
+  <input type="date" id="date" />
+
+  <br><br>
+
+  <label>Laboratório:</label>
+  <select id="lab">
+    <option value="1">Laboratório de Informática</option>
+    <option value="2">Laboratório de Ciências</option>
+    <option value="3">Laboratório de Robótica</option>
+  </select>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Aula</th>
+        <th>Horário</th>
+        <th>Status</th>
+        <th>Ação</th>
+      </tr>
+    </thead>
+
+    <tbody id="schedule-table">
+      <!-- Aqui o JS insere as 9 aulas -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+  const hours = [
+    "07:00 - 07:50",
+    "07:50 - 08:40",
+    "08:40 - 09:30",
+    "09:50 - 10:40",
+    "10:40 - 11:30",
+    "11:30 - 12:20",
+    "13:00 - 13:50",
+    "13:50 - 14:40",
+    "14:40 - 15:30"
+  ];
+
+  const table = document.getElementById("schedule-table");
+
+  // Gera as 9 linhas da tabela
+  hours.forEach((h, index) => {
+    const aula = index + 1;
+
+    table.innerHTML += `
+      <tr>
+        <td>${aula}</td>
+        <td>${h}</td>
+        <td class="status free" id="status-${aula}">Livre</td>
+        <td><button onclick="agendar(${aula})">Agendar</button></td>
+      </tr>
+    `;
+  });
+
+  function agendar(aula) {
+    alert("Agendar aula " + aula);
+    // Aqui você chamaria o backend com fetch()
+  }
+</script>
+
+</body>
+</html>
+
